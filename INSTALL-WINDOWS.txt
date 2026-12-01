@@ -37,3 +37,13 @@ UPDATING THE APP LATER (your data is NOT in GitHub, so updating never deletes it
 IF SOMETHING DOES NOT WORK
  - Page not found: index.html was uploaded inside a sub-folder or you uploaded the zip. Upload the files themselves.
  - No install button: the address must start with https:// and you must open it in Edge/Chrome (not the preview or a file on disk).
+
+OWN DOMAIN / OWN WEB HOSTING (instead of GitHub)
+ - Any ordinary web hosting works (no database or PHP needed). You only need HTTPS.
+ - Best: create a subdomain such as app.yourdomain.com (cPanel > Subdomains), enable its free SSL certificate, then upload ALL the files from this folder into that subdomain's folder (File Manager > Upload, or FTP). index.html must be at the top level of that folder.
+ - Open https://app.yourdomain.com in Edge/Chrome and install it as described above.
+ - To keep it private: keep the address to yourself (robots.txt and a noindex tag already ask search engines to skip it) and, if you want a password, use cPanel > Directory Privacy on that folder. The manifest link already sends credentials so installing still works behind a password.
+
+BACKUP FILE
+ - In the app: Follow-up tab > "نسخة احتياطية" > "تنزيل نسخة احتياطية". Keep the downloaded .json file somewhere safe (USB / Google Drive).
+ - To restore on any device or a new domain: install the app, open the same card, choose the .json file under "استعادة من ملف نسخة احتياطية", then press "استعادة الآن". Restoring replaces the data on that device. The backup does not contain your Google script link or secret key (enter them again if needed).

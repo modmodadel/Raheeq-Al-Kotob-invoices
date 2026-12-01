@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E2A700"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحيق"><title>فواتير دار رحيق الكتب</title>
+<meta name="theme-color" content="#E2A700"><link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحيق"><title>فواتير دار رحيق الكتب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf8f3;--cd:#fff;--tx:#2b2b2e;--mu:#6b6b70;--ac:#d19a00;--bt:#1f1f1f;--bd:#e8e1cf;--ch:#fff3cf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -67,6 +67,10 @@ i.dt{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline
 .cbo{padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--bd);font-size:14px}.cbo.on,.cbo:hover{background:var(--ch)}
 input.cbi{min-width:210px}
 .sheet .mu{color:#666}
+.sheet .pg{width:100%;border-collapse:collapse;flex:1}
+.sheet .pg>thead>tr>td,.sheet .pg>tfoot>tr>td,.sheet .pg>tbody>tr>td{padding:0;border:0}
+.sheet .pg>tbody>tr>td{vertical-align:top}
+.sheet .pg>thead>tr>td,.sheet .pg>tfoot>tr>td{height:0}
 .jg{display:grid;grid-template-columns:repeat(var(--c,2),1fr);gap:5px 12px}
 .jh{grid-column:1/-1;background:#E2A700;color:#1f1f1f;font-weight:700;padding:2px 10px;font-size:12px;break-after:avoid}
 .ji{display:flex;gap:8px;align-items:center;border:1px solid #ddd;border-radius:6px;padding:3px 6px;break-inside:avoid}
@@ -77,7 +81,7 @@ input.cbi{min-width:210px}
 a.b{display:inline-block;background:var(--ac);color:var(--bt);border-radius:8px;padding:9px 16px;font-weight:600;text-decoration:none;margin-top:10px}
 @media print{.bulk{display:none}}
 @page{size:A4;margin:0}
-@media print{html,body{background:#fff}.hd,nav,.bulk,#cbp,#ver,#app>:not(.sheet){display:none!important}.w{padding:0;max-width:none}.sheet{border:0;border-radius:0;min-height:290mm}.sheet.fl{min-height:0}}
+@media print{html,body{background:#fff}.hd,nav,.bulk,#cbp,#ver,#app>:not(.sheet){display:none!important}.w{padding:0;max-width:none}.sheet{border:0;border-radius:0;min-height:0;display:block}.sheet .lh{position:fixed;top:0;left:0;right:0;height:30mm;background:#fff;z-index:3;box-sizing:border-box}.sheet .lf{position:fixed;bottom:0;left:0;right:0;height:20mm;background:#fff;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box}.sheet .pg>thead>tr>td{height:30mm}.sheet .pg>tfoot>tr>td{height:20mm}}
 </style>
 </head>
 <body>
@@ -90,7 +94,7 @@ a.b{display:inline-block;background:var(--ac);color:var(--bt);border-radius:8px;
 <script>
 const K='rk_inv_v5',$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const f=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const f=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const tot=(L,d)=>{const s=L.reduce((a,l)=>a+l.q*l.p,0),x=s*d/100;return{s,x,n:s-x}};
 const cs=c=>c=='EGP'?'ج.م':c;
 const AR=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');
@@ -123,10 +127,10 @@ let qf=false;
 const lsSave=()=>{try{localStorage.setItem(K,JSON.stringify(S));qf=false}catch(e){qf=true}};
 const cl={msg:'',cf:null,busy:false,v:0};
 const save=()=>{cl.v++;if(S.sy)S.sy.dirty=true;lsSave();clearTimeout(window._sy);window._sy=setTimeout(()=>pushCloud(false),1500)};
-const newDraft=()=>({m:'',date:new Date().toISOString().slice(0,10),disc:0,notes:'',conv:false,wh:'mn',wm:'one',imp:'',editId:null,ref:'',pt:'cr',due:'',rem:false,paid:false,vo:false,amt:'',desc:'',refm:'',lines:[{i:'',q:1,p:0}]});
-let tab='inv',draft=newDraft(),edit=null,cli=null,stp=false,show=null,msg='',bmsg='',delc=null,elogo='',eit=null,pre={},deli=null,tmsg='',imsg='',ftp='all',ffo='all',fst='all',nd=newNote(),nmsg='',selI=[],selB=[],visI=[],visB=[],fser='',delbI=false,delbB=false,bsm='',rq=null,td=newTd(),tmsg2='',tv=null,deltT=null,jr={wh:'mn',ser:'',sys:false,hz:false,cols:2,grp:true},jv=false;
+const newDraft=()=>({m:'',date:new Date().toISOString().slice(0,10),disc:0,notes:'',conv:false,wh:'mn',wm:'one',src:'',imp:'',editId:null,ref:'',pt:'cr',due:'',rem:false,paid:false,vo:false,amt:'',desc:'',refm:'',lines:[{i:'',q:1,p:0}]});
+let tab='inv',draft=newDraft(),edit=null,cli=null,stp=false,show=null,msg='',bmsg='',delc=null,elogo='',eit=null,pre={},deli=null,tmsg='',imsg='',ftp='all',ffo='all',fst='all',nd=newNote(),nmsg='',selI=[],selB=[],visI=[],visB=[],fser='',delbI=false,delbB=false,bsm='',rq=null,td=newTd(),tmsg2='',tv=null,deltT=null,jr={wh:'mn',ser:'',sys:false,hz:false,cols:2,grp:true},jv=false,bk=null,bkm='',fq='';
 const T=[['inv','الفواتير'],['fol','المتابعة'],['not','الإشعارات'],['mer','العملاء'],['ana','التحليلات'],['cat','المخزن'],['trf','التحويلات'],['cur','العملات']];
-const go=k=>{tab=k;show=null;edit=null;cli=null;stp=false;icov='';bmsg='';delc=null;jv=false;tv=null;deltT=null;selI=[];selB=[];delbI=false;delbB=false;bsm='';eit=null;pre={};deli=null;tmsg='';imsg='';render()};
+const go=k=>{tab=k;show=null;edit=null;cli=null;stp=false;icov='';bmsg='';delc=null;fq='';jv=false;tv=null;deltT=null;selI=[];selB=[];delbI=false;delbB=false;bsm='';eit=null;pre={};deli=null;tmsg='';imsg='';render()};
 const cm=()=>S.merchants.find(x=>x.id==draft.m);
 function fx(m,conv){
 if(!m||m.type!='int')return{cur:'EGP',rate:1,u:0};
@@ -143,7 +147,7 @@ function cvUp(i,w){const fl=i.files[0];if(!fl)return;const r=new FileReader();r.
 function eti(id){eit=id;ecov=(S.items.find(x=>x.id==id)||{}).cv||'';render();scrollTo(0,0)}
 function ed(id){edit=id;elogo=id==='new'?'':(S.merchants.find(x=>x.id==id)||{}).logo||'';render()}
 function lgUp(i){const fl=i.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);elogo=c.toDataURL('image/png');const p=$('#lgp');p.src=elogo;p.style.display='block'};im.src=r.result};r.readAsDataURL(fl)}
-function ei(id,dup){const v=S.invoices.find(x=>x.id==id);if(!v)return;draft={m:v.m,date:dup?newDraft().date:v.date,disc:v.disc,notes:v.notes||'',conv:v.conv??(v.type=='int'&&v.cur!='USD'),wh:(v.lines.find(l=>l.w)||{}).w||v.wh||'mn',wm:new Set(v.lines.map(l=>l.w||v.wh||'')).size>1?'multi':'one',editId:dup?null:v.id,ref:v.ref,pt:v.pt||'cr',due:v.due||'',rem:!!v.rem,paid:dup?(v.pt=='cash'):!!v.paid,vo:!!v.vo,amt:v.vo?v.lines[0].p:'',desc:v.vo?v.lines[0].t:'',refm:'',lines:v.vo?[{i:'',q:1,p:0}]:v.lines.map(l=>({...l,w:l.w||v.wh||'mn'}))};msg='';show=null;tab='inv';render();scrollTo(0,0)}
+function ei(id,dup){const v=S.invoices.find(x=>x.id==id);if(!v)return;draft={m:v.m,date:dup?newDraft().date:v.date,disc:v.disc,notes:v.notes||'',conv:v.conv??(v.type=='int'&&v.cur!='USD'),wh:(v.lines.find(l=>l.w)||{}).w||v.wh||'mn',wm:v.src?'other':((v.wh||v.lines.some(l=>l.w))?(new Set(v.lines.filter(l=>l.i).map(l=>l.w||v.wh||'')).size>1?'multi':'one'):(v.tk===true?'one':'none')),src:v.src||'',editId:dup?null:v.id,ref:v.ref,pt:v.pt||'cr',due:v.due||'',rem:!!v.rem,paid:dup?(v.pt=='cash'):!!v.paid,vo:!!v.vo,amt:v.vo?v.lines[0].p:'',desc:v.vo?v.lines[0].t:'',refm:'',lines:v.vo?[{i:'',q:1,p:0}]:v.lines.map(l=>({...l,w:l.w||v.wh||'mn'}))};msg='';show=null;tab='inv';render();scrollTo(0,0)}
 function dl(id){if(delc==id){applyInv(S.invoices.find(x=>x.id==id),1);S.invoices=S.invoices.filter(x=>x.id!=id);delc=null;show=null;save()}else delc=id;render()}
 function addSer(){const s=$('#sr').value,q=+$('#sq').value||1;if(!s)return;draft.lines=draft.lines.filter(l=>l.i);S.items.filter(i=>i.s==s).forEach(it=>{if(!draft.lines.some(l=>l.i==it.id))draft.lines.push({i:it.id,t:it.t,st:it.st||'',k:it.k,s:it.s,q,w:draft.wh,p:bp(it,cm(),draft.conv)})});render()}
 function xl(i){const fl=i.files[0];if(!fl)return;const wh=$('#bw').value;
@@ -156,33 +160,34 @@ if(ix.t<0)ix.t=h.findIndex(x=>x.includes('العنوان')&&!x.includes('الف�
 let rows=R,o=1;if(ix.t>=0){rows=R.slice(1);o=2}else Object.assign(ix,{s:0,t:1,st:2,p:3,u:4,dep:5,isbn:6,mn:7,cr:8,k:-1,c:-1});
 if(ix.c>=0&&!wh){bmsg='في الملف عمود «العدد» العام: اختر المخزن الذي يُضاف إليه، أو استخدم عمودي «مخزن المنوفية» و«مخزن القاهرة».';render();return}
 const v=(r,j)=>j>=0?String(r[j]??'').trim():'',n_=(r,j)=>Math.max(0,Math.round(+AR(v(r,j))||0));
-let a=0,up=0,tm=0,tc=0,sk=[];const ss=new Set();
+let a=0,up=0,tm=0,tc=0,sk=[],am=[];const ss=new Set();
 rows.forEach((r,n)=>{const t=v(r,ix.t),p=v(r,ix.p),q=v(r,ix.u),dep=v(r,ix.dep),isbn=v(r,ix.isbn);if(!t&&!p&&!q&&!dep&&!isbn)return;
 if(chk(t,p,q,dep,isbn)){sk.push(n+o);return}
-const g=n_(r,ix.c),cm_=n_(r,ix.mn)+(wh=='mn'?g:0),cc_=n_(r,ix.cr)+(wh=='cr'?g:0),b={s:v(r,ix.s),t,st:v(r,ix.st),k:v(r,ix.k),p:+AR(p),u:+AR(q),dep,isbn},e=S.items.find(y=>nk(y.isbn)==nk(isbn));
+const g=n_(r,ix.c),cm_=n_(r,ix.mn)+(wh=='mn'?g:0),cc_=n_(r,ix.cr)+(wh=='cr'?g:0),b={s:v(r,ix.s),t,st:v(r,ix.st),k:v(r,ix.k),p:+AR(p),u:+AR(q),dep,isbn},same=S.items.filter(y=>nk(y.isbn)==nk(isbn)),e=b.k?same.find(y=>(y.k||'غلاف عادي')==b.k):(same.length==1?same[0]:null);
+if(!b.k&&same.length>1){am.push(n+o);return}
 if(b.s)ss.add(b.s);tm+=cm_;tc+=cc_;
 if(e){Object.assign(e,pick(b));e.mn=(e.mn||0)+cm_;e.cr=(e.cr||0)+cc_;up++}else{S.items.push({id:nid(),...b,k:b.k||'غلاف عادي',mn:cm_,cr:cc_});a++}});
-bmsg=(a||up?`تمت إضافة ${a} وتحديث ${up}${ss.size?` في ${ss.size} سلسلة`:''}. النسخ المضافة: ${WH.mn} ${f(tm)} · ${WH.cr} ${f(tc)}.`:'لم تُضف أي صفوف.')+(sk.length?` تم تخطي ${sk.length} صف لنقص بيانات مطلوبة (أرقام الصفوف: ${sk.slice(0,8).join('، ')}).`:'');save();render()}
-function saveE(){const e=S.items.find(x=>x.id==eit),g=i=>$('#'+i).value.trim(),t=g('et'),p=g('ep'),u=g('eu'),dep=g('edp'),isbn=g('eb'),er=chk(t,p,u,dep,isbn)||(S.items.some(x=>x.id!=e.id&&nk(x.isbn)==nk(isbn))?'ISBN مستخدم لعنوان آخر':'');
+bmsg=(a||up?`تمت إضافة ${a} وتحديث ${up}${ss.size?` في ${ss.size} سلسلة`:''}. النسخ المضافة: ${WH.mn} ${f(tm)} · ${WH.cr} ${f(tc)}.`:'لم تُضف أي صفوف.')+(sk.length?` تم تخطي ${sk.length} صف لنقص بيانات مطلوبة (أرقام الصفوف: ${sk.slice(0,8).join('، ')}).`:'')+(am.length?` تم تخطي ${am.length} صف لأن الـISBN مسجّل لأكثر من نوع — أضف عمود «النوع» (الصفوف: ${am.slice(0,8).join('، ')}).`:'');save();render()}
+function saveE(){const e=S.items.find(x=>x.id==eit),g=i=>$('#'+i).value.trim(),t=g('et'),p=g('ep'),u=g('eu'),dep=g('edp'),isbn=g('eb'),er=chk(t,p,u,dep,isbn)||(S.items.some(x=>x.id!=e.id&&nk(x.isbn)==nk(isbn)&&(x.k||'غلاف عادي')==(g('ek')||'غلاف عادي'))?'يوجد عنوان آخر بنفس الـISBN ونفس النوع — غيّر النوع':'');
 if(er){$('#emsg').textContent=er;return}
 Object.assign(e,{s:g('es'),t,st:g('esb'),k:g('ek')||'غلاف عادي',cv:ecov,p:+p,u:+u,dep,isbn,mn:Math.max(0,+g('em')||0),cr:Math.max(0,+g('ec')||0)});eit=null;save();render()}
-function addTy(id){const x=S.items.find(y=>y.id==id);pre={s:x.s,t:x.t,st:x.st||'',p:x.p,u:x.u};render();scrollTo(0,0)}
+function addTy(id){const x=S.items.find(y=>y.id==id);pre={s:x.s,t:x.t,st:x.st||'',p:x.p,u:x.u,dep:x.dep||'',isbn:x.isbn||''};render();scrollTo(0,0)}
 function di(id){if(deli==id){S.items=S.items.filter(x=>x.id!=id);deli=null;save()}else deli=id;render()}
 function mv(){const it=S.items.find(x=>x.id==$('#tf').value),q=Math.round(+$('#tq').value),er=!it?'اختر العنوان':!(q>0)?'أدخل عددًا صحيحًا أكبر من صفر':q>(it.mn||0)?`المتاح في ${WH.mn} ${it.mn||0} نسخة فقط`:'';
 if(er){const m=$('#tmsg');m.textContent=er;m.className='err';return}
 it.mn-=q;it.cr=(it.cr||0)+q;S.moves.unshift({d:newDraft().date,l:lbl(it),q});S.moves=S.moves.slice(0,30);tmsg='✓ تم نقل '+q+' نسخة إلى '+WH.cr;save();render()}
 function applyInv(v,sg){if(!v)return;v.lines.forEach(l=>{const w=l.w||v.wh;if(!w)return;const it=S.items.find(x=>x.id==l.i);if(it)it[w]=(it[w]||0)+sg*l.q})}
-function shortOf(L,old){const need={},back={};L.forEach(l=>{const k=l.w+'|'+l.i;need[k]=(need[k]||0)+l.q});if(old)old.lines.forEach(l=>{const w=l.w||old.wh;if(w){const k=w+'|'+l.i;back[k]=(back[k]||0)+l.q}});return Object.keys(need).map(k=>{const [w,i]=k.split('|'),it=S.items.find(x=>x.id==i),av=it?(it[w]||0)+(back[k]||0):0;return it&&av<need[k]?`${lbl(it)} — ${WH[w]} (المتاح ${av})`:null}).filter(Boolean)}
+function shortOf(L,old){const need={},back={};L.forEach(l=>{if(!l.i)return;const k=l.w+'|'+l.i;need[k]=(need[k]||0)+l.q});if(old)old.lines.forEach(l=>{const w=l.w||old.wh;if(w){const k=w+'|'+l.i;back[k]=(back[k]||0)+l.q}});return Object.keys(need).map(k=>{const [w,i]=k.split('|'),it=S.items.find(x=>x.id==i),av=it?(it[w]||0)+(back[k]||0):0;return it&&av<need[k]?`${lbl(it)} — ${WH[w]} (المتاح ${av})`:null}).filter(Boolean)}
 function render(){
 $('#nav').innerHTML=T.map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
-$('#app').innerHTML=cfB()+(show?sheet(show):(tab=='mer'&&cli)?(stp?stSheet(cli):vCli()):(tab=='cat'&&jv)?jrSheet():(tab=='trf'&&tv)?tSheet(tv):{inv:vInv,fol:vFol,not:vNot,mer:vMer,ana:vAna,cat:vCat,trf:vTrf,cur:vCur}[tab]());syncPill()}
+$('#app').innerHTML=cfB()+(show?sheet(show):(tab=='mer'&&cli)?(stp?stSheet(cli):vCli()):(tab=='cat'&&jv)?jrSheet():(tab=='trf'&&tv)?tSheet(tv):{inv:vInv,fol:vFol,not:vNot,mer:vMer,ana:vAna,cat:vCat,trf:vTrf,cur:vCur}[tab]());document.querySelectorAll('#app input[type=number],#app input[type=date]').forEach(e=>e.lang='en-GB');syncPill()}
 const tots=(t,c)=>`<div>الإجمالي قبل الخصم: ${f(t.s)} ${cs(c)}</div><div>الخصم: ${f(t.x)} ${cs(c)}</div><b>الصافي: ${f(t.n)} ${cs(c)}</b>`;
 function uT(){if(!$('#tt'))return;$('#tt').innerHTML=tots(tot(draft.lines,draft.disc),fx(cm(),draft.conv).cur);draft.lines.forEach((l,i)=>{const e=$('#r'+i);if(e)e.textContent=f(l.q*l.p)})}
 function pm(v){draft.m=v;const m=cm();if(m){draft.disc=m.disc;draft.notes=m.notes;draft.conv=!!m.conv;draft.pt=m.pt||'cr';draft.paid=draft.pt=='cash';if(draft.pt=='cash'){draft.due='';draft.rem=false}}rep();render()}
 function pt_(v){draft.pt=v;draft.paid=v=='cash';if(v=='cash'){draft.due='';draft.rem=false}render()}
 function dd_(n){const x=new Date(draft.date);x.setUTCDate(x.getUTCDate()+n);draft.due=x.toISOString().slice(0,10);draft.rem=true;render()}
 function pc(b){draft.conv=b;rep();render()}
-function pl(i,v){const l=draft.lines[i],it=S.items.find(x=>x.id==v);l.i=it?it.id:'';l.w=l.w||draft.wh;if(it){l.t=it.t;l.st=it.st||'';l.k=it.k;l.s=it.s;l.p=bp(it,cm(),draft.conv)}render()}
+function pl(i,v){const l=draft.lines[i],it=S.items.find(x=>x.id==v);l.i=it?it.id:'';l.w=l.w||draft.wh;if(!it){l.free=true;l.t=l.t||'';l.k='';l.s='';l.st=''}if(it){l.free=false;l.t=it.t;l.st=it.st||'';l.k=it.k;l.s=it.s;l.p=bp(it,cm(),draft.conv)}render()}
 function vInv(){
 const d=draft,m=cm(),x=fx(m,d.conv),t=tot(d.lines,d.disc),int=m&&m.type=='int',sr=[...new Set(S.items.map(i=>i.s).filter(Boolean))],lw=S.items.filter(i=>(i.mn||0)<=200).sort((a,b)=>(a.mn||0)-(b.mn||0)),
 rm=docs().filter(v=>!v.paid&&v.rem&&v.due&&v.kind!='cn'&&dd(v.due)<=7),ov=rm.filter(v=>dd(v.due)<0),
@@ -193,46 +198,47 @@ return (rm.length?`<div class=warn2><b>🔔 تذكيرات السداد</b><div>
 <label>العميل<select onchange="pm(this.value)"><option value="">— اختر العميل —</option>${S.merchants.map(y=>`<option value="${y.id}"${y.id==d.m?' selected':''}>${esc(y.n)}${y.type=='int'?' 🌍':''}</option>`).join('')}</select></label>
 <label>التاريخ<input type=date value="${d.date}" onchange="draft.date=this.value"></label>
 ${d.vo?'':`<label>نسبة الخصم %<input type=number min=0 max=100 value="${d.disc}" oninput="draft.disc=+this.value;uT()"></label>`}
-${d.vo?'':`<div style="grid-column:1/-1"><div class=mu>مصدر العناوين (الخصم من):</div>${[['mn',WH.mn],['cr',WH.cr],['multi','أكثر من مخزن (لكل عنوان)']].map(([k,l])=>`<button class="${(k=='multi'?d.wm=='multi':(d.wm!='multi'&&d.wh==k))?'b':'s'}" style="margin:2px" onclick="wsrc('${k}')">${l}</button>`).join('')}</div>`}
+${d.vo?'':`<div style="grid-column:1/-1"><div class=mu>مصدر العناوين (الخصم من):</div>${[['mn',WH.mn],['cr',WH.cr],['multi','أكثر من مخزن (لكل عنوان)'],['other','مصدر آخر (اكتب الاسم)'],['none','بدون تحديد (لا يخصم من المخزن)']].map(([k,l])=>`<button class="${(k=='mn'||k=='cr'?(d.wm=='one'&&d.wh==k):d.wm==k)?'b':'s'}" style="margin:2px" onclick="wsrc('${k}')">${l}</button>`).join('')}${d.wm=='other'?`<label style="margin-top:6px">اسم المصدر (مثال: معرض الكويت) — لن يُخصم شيء من المخزن<input list=srcl value="${esc(d.src)}" oninput="draft.src=this.value"><datalist id=srcl>${[...new Set(S.invoices.map(v=>v.src).filter(Boolean))].map(y=>`<option value="${esc(y)}">`).join('')}</datalist></label>`:d.wm=='none'?`<div class=mu>لن يُخصم شيء من أي مخزن.</div>`:''}</div>`}
 <label>نوع البيع<select onchange="pt_(this.value)">${Object.entries(PT).map(([k,v])=>`<option value=${k}${d.pt==k?' selected':''}>${v}</option>`).join('')}</select></label>
 ${d.pt=='cash'?`<label style="display:flex;gap:6px;align-items:center"><input type=checkbox style="width:auto" ${d.paid?'checked':''} onchange="draft.paid=this.checked">سُدِّدت عند الإصدار</label>`:`<label>تاريخ استحقاق السداد<input type=date value="${d.due}" onchange="draft.due=this.value"></label>`}</div>
 ${d.pt!='cash'?`<div style="margin-top:6px">${[30,60,90].map(n=>`<button class=s onclick="dd_(${n})">+${n} يومًا</button>`).join(' ')} <label style="display:inline-flex;gap:6px;align-items:center;margin-inline-start:10px"><input type=checkbox style="width:auto" ${d.rem?'checked':''} onchange="draft.rem=this.checked">ذكّرني بميعاد السداد</label></div>`:''}
 ${m?`<p class=mu>📍 ${esc(m.addr)} · ${esc(m.terms)} · ${int?'عميل دولي — الأسعار بالدولار (USD)':'عميل مصري — الأسعار بالجنيه'}</p>`:''}
 ${int?`<label style="display:flex;gap:6px;align-items:center"><input type=checkbox style="width:auto" ${d.conv?'checked':''} onchange="pc(this.checked)">تحويل الأسعار إلى ${esc(m.cur)} (${esc(m.country)})${S.rates[m.cur]?` — 1 USD = ${S.rates[m.cur]} ${esc(m.cur)}`:' — لا يوجد سعر لهذه العملة، أضفه من تبويب العملات'}</label>`:''}
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type=checkbox style="width:auto" ${d.vo?'checked':''} onchange="draft.vo=this.checked;render()">فاتورة بقيمة فقط (بدون عناوين) — لإدخال الرصيد السابق</label>
-${d.vo?`<div class=g2 style="margin-top:8px"><label>القيمة (${cs(x.cur)}) <b class=rq>*</b><input type=number min=0 step=any value="${d.amt}" oninput="draft.amt=this.value"></label><label>البيان<input value="${esc(d.desc)}" placeholder="رصيد سابق / فواتير قديمة" oninput="draft.desc=this.value"></label>${d.editId?'':`<label>رقم مرجعي يدوي (اختياري)<input dir=ltr value="${esc(d.refm)}" oninput="draft.refm=this.value"></label>`}</div>`:`<div class=tw><table><tr><th>العنوان${d.wm=='multi'?'<th>المخزن':' (المتاح في '+WH[d.wh]+')'}<th>الكمية<th>السعر (${cs(x.cur)})<th>الإجمالي<th></tr>${d.lines.map((l,i)=>`<tr><td>${cbHtml('i',i,curLab(l),'اكتب للبحث عن عنوان…',l.w||d.wh)}${stockNote(l,l.w||d.wh)}${d.wm=='multi'?`<td><select onchange="draft.lines[${i}].w=this.value;render()">${Object.entries(WH).map(([k,v])=>`<option value=${k}${(l.w||d.wh)==k?' selected':''}>${v}</option>`).join('')}</select>`:''}<td><input type=number min=1 value="${l.q}" style="width:70px" oninput="draft.lines[${i}].q=+this.value;uT()"><td><input type=number min=0 step=any value="${l.p}" style="width:90px" oninput="draft.lines[${i}].p=+this.value;uT()"><td id=r${i}>${f(l.q*l.p)}<td><button class=s onclick="draft.lines.splice(${i},1);render()">✕</button></tr>`).join('')}</table></div>
-<button class=s onclick="draft.lines.push({i:'',q:1,p:0,w:draft.wh});render()">+ إضافة عنوان</button>
+${d.vo?`<div class=g2 style="margin-top:8px"><label>القيمة (${cs(x.cur)}) <b class=rq>*</b><input type=number min=0 step=any value="${d.amt}" oninput="draft.amt=this.value"></label><label>البيان<input value="${esc(d.desc)}" placeholder="رصيد سابق / فواتير قديمة" oninput="draft.desc=this.value"></label>${d.editId?'':`<label>رقم مرجعي يدوي (اختياري)<input dir=ltr value="${esc(d.refm)}" oninput="draft.refm=this.value"></label>`}</div>`:`<div class=tw><table><tr><th>العنوان${d.wm=='multi'?'<th>المخزن':(d.wm=='one'?' (المتاح في '+WH[d.wh]+')':'')}<th>الكمية<th>السعر (${cs(x.cur)})<th>الإجمالي<th></tr>${d.lines.map((l,i)=>`<tr><td>${l.free?`<input value="${esc(l.t)}" placeholder="اكتب اسم العنوان (غير موجود في المخزن)" oninput="draft.lines[${i}].t=this.value"><div class=mu>بند يدوي — لا يخصم من المخزن · <a class=lk onclick="draft.lines[${i}].free=false;render()">اختيار من المخزن</a></div>`:`${cbHtml('i',i,curLab(l),'اكتب للبحث عن عنوان…',d.wm=='multi'?(l.w||d.wh):d.wm=='one'?d.wh:'')}${stockNote(l,d.wm=='multi'?(l.w||d.wh):d.wm=='one'?d.wh:'')}`}${d.wm=='multi'?(l.free?`<td class=mu>بدون مخزن`:`<td><select onchange="draft.lines[${i}].w=this.value;render()">${Object.entries(WH).map(([k,v])=>`<option value=${k}${(l.w||d.wh)==k?' selected':''}>${v}</option>`).join('')}</select>`):''}<td><input type=number min=1 value="${l.q}" style="width:70px" oninput="draft.lines[${i}].q=+this.value;uT()"><td><input type=number min=0 step=any value="${l.p}" style="width:90px" oninput="draft.lines[${i}].p=+this.value;uT()"><td id=r${i}>${f(l.q*l.p)}<td><button class=s onclick="draft.lines.splice(${i},1);render()">✕</button></tr>`).join('')}</table></div>
+<button class=s onclick="draft.lines.push({i:'',q:1,p:0,w:draft.wh});render()">+ إضافة عنوان</button> <button class=s onclick="draft.lines.push({i:'',free:true,t:'',q:1,p:0});render()">+ بند يدوي (غير موجود في المخزن)</button>
 ${sr.length?`<div class=g2 style="margin-top:10px"><label>أو أضف سلسلة كاملة<select id=sr><option value="">— السلسلة —</option>${sr.map(y=>`<option>${esc(y)}</option>`).join('')}</select></label><label>الكمية لكل عنوان<input id=sq type=number min=1 value=10></label></div><button class=s onclick="addSer()">+ إضافة كل عناوين السلسلة</button>`:''}`}
 <label style="margin-top:10px">تعليمات الفاتورة<textarea rows=2 oninput="draft.notes=this.value">${esc(d.notes)}</textarea></label>
 ${d.vo?'':`<div id=tt class=tots>${tots(t,x.cur)}</div>`}
 <button class=b onclick="saveInv()">${d.editId?'حفظ التعديلات':'حفظ وإصدار الفاتورة'}</button>${d.editId?` <button class=s onclick="draft=newDraft();render()">إلغاء التعديل</button>`:''}</div>
-${bulkBarI()}<div class=card><h2>الفواتير</h2><div>${FL.map(([k,l])=>`<button class="${ftp==k?'b':'s'}" style="margin:2px" onclick="ftp='${k}';render()">${l} (${S.invoices.filter(v=>k=='all'||(v.pt||'cr')==k).length})</button>`).join('')}</div><div class=tw><table><tr><th><input type=checkbox style="width:auto" ${visI.length&&selI.length==visI.length?'checked':''} onchange="allI(this.checked)"><th>الرقم المرجعي<th>العميل<th>النوع<th>التاريخ<th>الصافي<th></tr>${lst.map(v=>`<tr><td><input type=checkbox style="width:auto" ${selI.includes(v.id)?'checked':''} onchange="tgI(${v.id})"><td>${v.ref}${v.vo?' <span class=mu>(قيمة فقط)</span>':''}<td><a class=lk onclick="oc(${v.m})">${esc(v.mn)}</a><td><span class=chip>${PT[v.pt||'cr']}</span><td>${v.date}<td>${f(net(v))} ${cs(v.cur)}<td style="white-space:nowrap"><button class=s onclick="show=${v.id};render()">عرض</button> <button class=s onclick="ei(${v.id})">تعديل</button> <button class=s onclick="ei(${v.id},1)">نسخ</button> <button class=s onclick="dl(${v.id})">${delc==v.id?'تأكيد الحذف؟':'حذف'}</button></tr>`).join('')}</table></div></div>`}
+${bulkBarI()}<div class=card><h2>الفواتير</h2><div>${FL.map(([k,l])=>`<button class="${ftp==k?'b':'s'}" style="margin:2px" onclick="ftp='${k}';render()">${l} (${S.invoices.filter(v=>k=='all'||(v.pt||'cr')==k).length})</button>`).join('')}</div><div class=tw><table><tr><th><input type=checkbox style="width:auto" ${visI.length&&selI.length==visI.length?'checked':''} onchange="allI(this.checked)"><th>الرقم المرجعي<th>العميل<th>النوع<th>التاريخ<th>الصافي<th></tr>${lst.map(v=>`<tr><td><input type=checkbox style="width:auto" ${selI.includes(v.id)?'checked':''} onchange="tgI(${v.id})"><td>${v.ref}${v.vo?' <span class=mu>(قيمة فقط)</span>':''}<td><a class=lk onclick="oc(${v.m})">${esc(v.mn)}</a>${v.src?` <span class=mu>(${esc(v.src)})</span>`:''}<td><span class=chip>${PT[v.pt||'cr']}</span><td>${v.date}<td>${f(net(v))} ${cs(v.cur)}<td style="white-space:nowrap"><button class=s onclick="show=${v.id};render()">عرض</button> <button class=s onclick="ei(${v.id})">تعديل</button> <button class=s onclick="ei(${v.id},1)">نسخ</button> <button class=s onclick="dl(${v.id})">${delc==v.id?'تأكيد الحذف؟':'حذف'}</button></tr>`).join('')}</table></div></div>`}
 function saveInv(){
-const m=cm(),vo=draft.vo,L=vo?[{t:(draft.desc||'').trim()||'رصيد سابق',k:'',s:'',q:1,p:+draft.amt||0}]:draft.lines.filter(l=>l.i&&l.q>0);
+const m=cm(),vo=draft.vo,L=vo?[{t:(draft.desc||'').trim()||'رصيد سابق',k:'',s:'',q:1,p:+draft.amt||0}]:draft.lines.filter(l=>(l.i||(l.free&&(l.t||'').trim()))&&l.q>0);
 if(!m||(vo?!(+draft.amt>0):!L.length)){msg=vo?'اختر العميل وأدخل القيمة':'اختر العميل وأضف عنوانًا واحدًا على الأقل';render();return}
 if(draft.pt!='cash'&&draft.rem&&!draft.due){msg='حدد تاريخ استحقاق السداد لتفعيل التذكير';render();return}
-const old=draft.editId?S.invoices.find(y=>y.id==draft.editId):null,trk=!vo&&!(old&&!tracked(old)),rf=(!old&&vo)?(draft.refm||'').trim():'';
+if(!vo&&draft.wm=='other'&&!(draft.src||'').trim()){msg='اكتب اسم مصدر الكتب (مثل: معرض الكويت) أو اختر «بدون تحديد»';render();return}
+const old=draft.editId?S.invoices.find(y=>y.id==draft.editId):null,trk=!vo&&(draft.wm=='one'||draft.wm=='multi'),rf=(!old&&vo)?(draft.refm||'').trim():'';
 if(rf&&S.invoices.some(y=>y.ref==rf)){msg='الرقم المرجعي مستخدم من قبل';render();return}
-const LL=L.map(l=>({...l,w:trk?(draft.wm=='multi'?(l.w||draft.wh):draft.wh):undefined}));
+const LL=L.map(l=>({...l,w:trk&&l.i?(draft.wm=='multi'?(l.w||draft.wh):draft.wh):undefined}));
 if(trk){const sh=shortOf(LL,old);if(sh.length){msg='الكمية المطلوبة أكبر من المتاح: '+sh.join('، ');render();return}}
 msg='';if(old)applyInv(old,1);
-const x=fx(m,draft.conv),o={date:draft.date,m:m.id,mn:m.n,addr:m.addr,country:m.country||'',terms:m.terms,type:m.type,disc:vo?0:draft.disc,notes:draft.notes,cur:x.cur,rate:x.rate,conv:!!draft.conv,pt:draft.pt,due:draft.pt=='cash'?'':draft.due,rem:draft.pt!='cash'&&draft.rem&&!!draft.due,paid:!!draft.paid,paidDate:draft.paid?(old&&old.paidDate||TD()):'',vo,wh:trk&&draft.wm!='multi'?draft.wh:'',lines:LL};
+const x=fx(m,draft.conv),o={date:draft.date,m:m.id,mn:m.n,addr:m.addr,country:m.country||'',terms:m.terms,type:m.type,disc:vo?0:draft.disc,notes:draft.notes,cur:x.cur,rate:x.rate,conv:!!draft.conv,pt:draft.pt,due:draft.pt=='cash'?'':draft.due,rem:draft.pt!='cash'&&draft.rem&&!!draft.due,paid:!!draft.paid,paidDate:draft.paid?(old&&old.paidDate||TD()):'',vo,tk:trk,src:(!vo&&draft.wm=='other')?(draft.src||'').trim():'',wh:trk&&draft.wm!='multi'?draft.wh:'',lines:LL};
 let v;
 if(old){v=old;Object.assign(v,o)}else{v={id:Date.now(),ref:rf||'RK-'+draft.date.slice(0,4)+'-'+String(S.n++).padStart(4,'0'),...o};S.invoices.unshift(v)}
 applyInv(v,-1);save();draft=newDraft();show=v.id;render();scrollTo(0,0)}
 function sheet(id){
 const v=S.invoices.find(x=>x.id==id)||S.notes.find(x=>x.id==id),nt=!!v.kind,t=tot(v.lines,nt?0:v.disc),c=v.cur||'EGP',mc=S.merchants.find(x=>x.id==v.m)||{},int=v.type=='int',ti=nt?(v.kind=='cn'?'إشعار دائن · Credit Note':'إشعار مدين · Debit Note'):(int?'فاتورة بيع · Invoice':'فاتورة بيع');
 return `<div class=card><button class=b style="margin-top:0" onclick="window.print()">🖨 طباعة / حفظ PDF</button> <button class=s onclick="${nt?'eN':'ei'}(${v.id})">تعديل</button> ${nt?'':`<button class=s onclick="nfi(${v.id},'cn')">إشعار دائن</button> <button class=s onclick="nfi(${v.id},'dn')">إشعار مدين</button> `}<button class=s onclick="show=null;render()">رجوع</button></div>
-<div class=sheet>${lh()}<div class=bd>
+<div class=sheet>${lh()}<table class=pg><thead><tr><td class=sp1></td></tr></thead><tfoot><tr><td class=sp2></td></tr></tfoot><tbody><tr><td><div class=bd>
 <div class=ti>${ti}</div>
 <div class=meta><div><span>الرقم المرجعي</span><b dir=ltr>${v.ref}</b></div><div><span>التاريخ</span><b>${v.date}</b></div>${nt?(v.inv?`<div><span>الفاتورة المرتبطة</span><b dir=ltr>${v.inv}</b></div>`:''):`${v.due?`<div><span>تاريخ الاستحقاق</span><b>${v.due}</b></div>`:''}${v.terms?`<div><span>شروط البيع</span><b>${esc(v.terms)}</b></div>`:''}`}</div>
 <div class=bill>${mc.logo?`<img src="${mc.logo}" alt="">`:''}<div><span>السادة /</span><b>${esc(v.mn)}</b><br>${esc(v.addr)}${v.country?' — '+esc(v.country):''}</div></div>
-<div class=tw><table class=it>${v.vo?`<tr><th>م<th>البيان<th>القيمة (${cs(c)})</tr>${v.lines.map((l,i)=>`<tr><td>${i+1}<td>${esc(l.t)}<td>${f(l.p)}</tr>`).join('')}`:`<tr><th>م<th>${nt?'البند':'العنوان'}<th>الكمية<th>السعر (${cs(c)})<th>الإجمالي (${cs(c)})</tr>${v.lines.map((l,i)=>`<tr><td>${i+1}<td>${esc(l.t)}${l.st?': '+esc(l.st):''}${l.k?' — '+esc(l.k):''}${l.s?`<div class=sm>${esc(l.s)}</div>`:''}<td>${l.q}<td>${f(l.p)}<td>${f(l.q*l.p)}</tr>`).join('')}`}</table></div>
+<div class=tw><table class=it>${v.vo?`<tr><th>م<th>البيان<th>القيمة (${cs(c)})</tr>${v.lines.map((l,i)=>`<tr><td>${i+1}<td>${esc(l.t)}<td>${f(l.p)}</tr>`).join('')}`:`<tr><th>م<th>${nt?'البند':'العنوان'}<th>الكمية<th>السعر (${cs(c)})<th>الإجمالي (${cs(c)})</tr>${v.lines.map((l,i)=>`<tr><td>${i+1}<td>${esc(l.t)}${l.st?': '+esc(l.st):''}${l.s?`<div class=sm>${esc(l.s)}</div>`:''}<td>${l.q}<td>${f(l.p)}<td>${f(l.q*l.p)}</tr>`).join('')}`}</table></div>
 ${nt||v.vo?`<div class=tt2><div class=nt><span>${v.kind=='cn'?'قيمة الإشعار الدائن':v.kind=='dn'?'قيمة الإشعار المدين':'الصافي المستحق'}</span><b>${f(t.n)} ${cs(c)}</b></div></div>`:`<div class=tt2><div><span>الإجمالي قبل الخصم</span><b>${f(t.s)} ${cs(c)}</b></div><div><span>الخصم ${v.disc}%</span><b>${f(t.x)} ${cs(c)}</b></div><div class=nt><span>الصافي المستحق</span><b>${f(t.n)} ${cs(c)}</b></div></div>`}
 ${int?`<p class=mu>${c=='USD'?'الأسعار بالدولار الأمريكي (USD)':`الأسعار محوّلة من الدولار — سعر الصرف: 1 USD = ${v.rate} ${c}`}</p>`:''}
 ${nt&&v.reason?`<p class=note><b>السبب:</b> ${esc(v.reason)}</p>`:''}${!nt&&v.notes?`<p class=note><b>ملاحظات:</b> ${esc(v.notes)}</p>`:''}
 <div class=sg><div>استلمت البضاعة<br><br>التوقيع: ..................</div><div>دار رحيق الكتب<br><br>الختم والتوقيع: ..................</div></div>
-</div>${lf()}</div>`}
+</div></td></tr></tbody></table>${lf()}</div>`}
 function vMer(){
 const e=edit==='new'?{id:0,pt:'cr',type:'eg',n:'',addr:'',disc:0,terms:'',notes:'',country:'',cur:'',conv:false}:S.merchants.find(x=>x.id==edit);
 return `<div class=card><button class=b style="margin-top:0" onclick="ed('new')">+ عميل جديد</button></div>`+
@@ -258,7 +264,7 @@ const o={n,type:$('#mty').value,addr:$('#ma').value,disc:+$('#md').value||0,term
 if(id)Object.assign(S.merchants.find(x=>x.id==id),o);else S.merchants.push({id:Date.now(),...o});
 save();edit=null;render()}
 function vCat(){
-const ix=S.items.map((x,i)=>i).sort((a,b)=>(S.items[a].s||'\uffff').localeCompare(S.items[b].s||'\uffff','ar')||S.items[a].t.localeCompare(S.items[b].t,'ar')).filter(i=>!fser||S.items[i].s==fser),_v=(visB=ix.map(i=>S.items[i].id)),tk=S.items.reduce((a,x)=>[a[0]+(x.mn||0),a[1]+(x.cr||0)],[0,0]),e=eit?S.items.find(x=>x.id==eit):null,
+const ix=S.items.map((x,i)=>i).sort((a,b)=>(S.items[a].s||'\uffff').localeCompare(S.items[b].s||'\uffff','ar')||S.items[a].t.localeCompare(S.items[b].t,'ar')||(S.items[a].k||'').localeCompare(S.items[b].k||'','ar')).filter(i=>!fser||S.items[i].s==fser),fqm=x=>!fq||tok(fq).every(q=>hay(x).includes(q)),_v=(visB=ix.filter(i=>fqm(S.items[i])).map(i=>S.items[i].id)),tk=S.items.reduce((a,x)=>[a[0]+(x.mn||0),a[1]+(x.cr||0)],[0,0]),e=eit?S.items.find(x=>x.id==eit):null,
 wo=`<option value="">— اختر المخزن —</option>${Object.entries(WH).map(([k,v])=>`<option value=${k}>${v}</option>`).join('')}`,
 tl=`<datalist id=tyl>${[...new Set([...TY,...S.items.map(x=>x.k)])].filter(Boolean).map(y=>`<option value="${esc(y)}">`).join('')}</datalist>`;
 return `${tl}<div class=card><b>إجمالي النسخ:</b> ${WH.mn}: ${f(tk[0])} · ${WH.cr}: ${f(tk[1])}<div class=mu>مخزن المنوفية: ${dot(600)}أكثر من 500 · ${dot(300)}من 201 إلى 500 · ${dot(100)}من 0 إلى 200</div></div>`+
@@ -282,14 +288,14 @@ return `${tl}<div class=card><b>إجمالي النسخ:</b> ${WH.mn}: ${f(tk[0]
 <label>النوع (غلاف مقوى، صفحات إضافية، نسخة خاصة…)<input id=ik list=tyl></label>
 <label>السعر (ج.م.) <b class=rq>*</b><input id=ip type=number min=0 step=any value="${pre.p??''}"></label>
 <label>السعر ($) <b class=rq>*</b><input id=iu type=number min=0 step=any value="${pre.u??''}"></label>
-<label>رقم الإيداع <b class=rq>*</b><input id=idp></label>
-<label>ISBN <b class=rq>*</b><input id=ib dir=ltr></label>
+<label>رقم الإيداع <b class=rq>*</b><input id=idp value="${esc(pre.dep||'')}"></label>
+<label>ISBN <b class=rq>*</b><input id=ib dir=ltr value="${esc(pre.isbn||'')}"></label>
 <label>غلاف الكتاب (صورة، اختياري)<input type=file accept="image/*" onchange="cvUp(this,'i')"></label><img id=icp class=cv alt="" style="display:none;height:70px">
 <label>العدد<input id=ic type=number min=0></label>
 <label>المخزن <b class=rq>*</b><select id=iw>${wo}</select></label></div>
 <p class="${imsg?'ok':'err'}" id=imsg>${imsg}</p><button class=b onclick="saveI()">إضافة</button></div>
 <div class=card><h2>استيراد عناوين من Excel</h2>
-<p class=mu>الأعمدة: <b>السلسلة | العنوان | العنوان الفرعي | السعر ج.م. | السعر $ | رقم الإيداع | ISBN | مخزن المنوفية | مخزن القاهرة</b> والصف الأول عناوين الأعمدة. المطلوب: العنوان والسعران ورقم الإيداع وISBN. اختياري: السلسلة والعنوان الفرعي وأعداد النسخ في عمودي المخزنين (تُضاف إلى الرصيد الحالي). العنوان الموجود بنفس ISBN يُحدَّث. أعمدة اختيارية أخرى: «النوع»، وعمود «العدد» العام (يحتاج اختيار مخزن أدناه).</p>
+<p class=mu>الأعمدة: <b>السلسلة | العنوان | العنوان الفرعي | السعر ج.م. | السعر $ | رقم الإيداع | ISBN | مخزن المنوفية | مخزن القاهرة</b> والصف الأول عناوين الأعمدة. المطلوب: العنوان والسعران ورقم الإيداع وISBN. اختياري: السلسلة والعنوان الفرعي وأعداد النسخ في عمودي المخزنين (تُضاف إلى الرصيد الحالي). كل عنوان يُحدَّد بـ <b>ISBN + النوع</b>: يمكن أن يتكرر نفس الـISBN ورقم الإيداع لنوعين (غلاف عادي وغلاف مقوى) بشرط إضافة عمود «النوع» في الملف. العنوان الموجود بنفس الـISBN والنوع يُحدَّث. وعمود «العدد» العام اختياري (يحتاج اختيار مخزن أدناه).</p>
 <label>المخزن (لعمود «العدد» العام فقط)<select id=bw><option value="">— حسب أعمدة الملف —</option>${Object.entries(WH).map(([k,v])=>`<option value=${k}>${v}</option>`).join('')}</select></label>
 <input type=file accept=".xlsx,.xls,.csv" style="margin-top:8px" onchange="xl(this)">
 <details style="margin-top:10px"><summary class=mu>أو الصق الصفوف من Excel</summary><textarea id=bk rows=5 placeholder="سلسلة حكايات | حكايات الصباح | | 60 | 5 | 2025/1234 | 978-977-000-100-0 | 300 | 40"></textarea><button class=b onclick="bulk()">إضافة المُلصق</button></details>
@@ -303,14 +309,15 @@ return `${tl}<div class=card><b>إجمالي النسخ:</b> ${WH.mn}: ${f(tk[0]
 <label style="display:flex;gap:6px;align-items:center"><input type=checkbox style="width:auto" ${jr.grp?'checked':''} onchange="jr.grp=this.checked">تجميع العناوين حسب السلسلة</label>
 <button class=b onclick="jv=true;render();scrollTo(0,0)">معاينة وطباعة الجرد</button></div>
 <div class=card><h2>نقل بين المخزنين</h2><p class=mu>النقل صار بنفس طريقة الفواتير: عدة عناوين في مرة واحدة، أو من رسالة فيها العناوين والأعداد.</p><button class=b style="margin:0" onclick="go('trf')">فتح التحويلات</button></div>
-${bulkBarB()}<div class=card><label>تصفية حسب السلسلة<select onchange="fser=this.value;selB=[];render()"><option value="">— كل السلسلات —</option>${[...new Set(S.items.map(x=>x.s).filter(Boolean))].map(y=>`<option${y==fser?' selected':''}>${esc(y)}</option>`).join('')}</select></label><div class=tw><table><tr><th><input type=checkbox style="width:auto" ${visB.length&&selB.length==visB.length?'checked':''} onchange="allB(this.checked)"><th>العنوان<th>السلسلة<th>النوع<th>ISBN<th>رقم الإيداع<th>ج.م.<th>$<th>${WH.mn}<th>${WH.cr}<th></tr>${ix.map(i=>{const x=S.items[i];return `<tr><td><input type=checkbox style="width:auto" ${selB.includes(x.id)?'checked':''} onchange="tgB(${x.id})"><td style="white-space:nowrap">${x.cv?`<img class=cv src="${x.cv}" alt="">`:''}${dot(x.mn||0)}${esc(x.t)}${x.st?`<div class=mu>${esc(x.st)}</div>`:''}<td>${esc(x.s)}<td>${esc(x.k)}<td dir=ltr>${esc(x.isbn||'')}<td>${esc(x.dep||'')}<td>${f(x.p)}<td>${f(x.u)}<td>${f(x.mn||0)}<td>${f(x.cr||0)}<td style="white-space:nowrap"><button class=s onclick="eti(${x.id})">تعديل</button> <button class=s onclick="addTy(${x.id})">+ نوع</button> <button class=s onclick="di(${x.id})">${deli==x.id?'تأكيد الحذف؟':'حذف'}</button></tr>`}).join('')}</table></div></div>`}
+${bulkBarB()}<div class=card><label>بحث عن عنوان (اكتب حروفه)<input id=fq value="${esc(fq)}" placeholder="جزء من العنوان أو السلسلة أو ISBN…" autocomplete=off oninput="fqIn(this.value)"></label><div class=mu id=fqc>${fq?ix.filter(i=>fqm(S.items[i])).length+' من '+ix.length:''}</div><label>تصفية حسب السلسلة<select onchange="fser=this.value;selB=[];render()"><option value="">— كل السلسلات —</option>${[...new Set(S.items.map(x=>x.s).filter(Boolean))].map(y=>`<option${y==fser?' selected':''}>${esc(y)}</option>`).join('')}</select></label><div class=tw><table><tr><th><input type=checkbox style="width:auto" ${visB.length&&selB.length==visB.length?'checked':''} onchange="allB(this.checked)"><th>العنوان<th>السلسلة<th>النوع<th>ISBN<th>رقم الإيداع<th>ج.م.<th>$<th>${WH.mn}<th>${WH.cr}<th></tr>${ix.map(i=>{const x=S.items[i];return `<tr data-id="${x.id}" data-h="${esc(hay(x))}"${fqm(x)?'':' style="display:none"'}><td><input type=checkbox style="width:auto" ${selB.includes(x.id)?'checked':''} onchange="tgB(${x.id})"><td style="white-space:nowrap">${x.cv?`<img class=cv src="${x.cv}" alt="">`:''}${dot(x.mn||0)}${esc(x.t)}${x.st?`<div class=mu>${esc(x.st)}</div>`:''}<td>${esc(x.s)}<td>${esc(x.k)}<td dir=ltr>${esc(x.isbn||'')}<td>${esc(x.dep||'')}<td>${f(x.p)}<td>${f(x.u)}<td>${f(x.mn||0)}<td>${f(x.cr||0)}<td style="white-space:nowrap"><button class=s onclick="eti(${x.id})">تعديل</button> <button class=s onclick="addTy(${x.id})">+ نوع</button> <button class=s onclick="di(${x.id})">${deli==x.id?'تأكيد الحذف؟':'حذف'}</button></tr>`}).join('')}</table></div></div>`}
 function bulk(){const wh=$('#bw').value;
 imp($('#bk').value.split('\n').map(s=>s.trim()).filter(Boolean).map(l=>l.split(l.includes('\t')?'\t':l.includes('|')?'|':/[;،,]/).map(x=>x.trim())),wh)}
 function saveI(){
 const g=i=>$('#'+i).value.trim(),t=g('in'),p=g('ip'),u=g('iu'),dep=g('idp'),isbn=g('ib'),wh=g('iw'),c=Math.max(0,Math.round(+AR(g('ic'))||0)),er=chk(t,p,u,dep,isbn)||(wh?'':'اختر المخزن (*)');
 if(er){const m=$('#imsg');m.textContent=er;m.className='err';return}
-const b={s:g('is'),t,st:g('isb'),k:g('ik'),cv:icov,p:+AR(p),u:+AR(u),dep,isbn},e=S.items.find(x=>nk(x.isbn)==nk(isbn));
-if(e){Object.assign(e,pick(b));e[wh]=(e[wh]||0)+c;imsg='✓ ISBN موجود، تم تحديث البيانات وإضافة العدد إلى '+WH[wh]}
+const b={s:g('is'),t,st:g('isb'),k:g('ik'),cv:icov,p:+AR(p),u:+AR(u),dep,isbn},same=S.items.filter(x=>nk(x.isbn)==nk(isbn)),e=b.k?same.find(x=>(x.k||'غلاف عادي')==b.k):(same.length==1?same[0]:null);
+if(!b.k&&same.length>1){const m=$('#imsg');m.textContent='هذا الـISBN مسجّل لأكثر من نوع: اكتب النوع (مثل غلاف مقوى) لتحديد العنوان المقصود';m.className='err';return}
+if(e){Object.assign(e,pick(b));e[wh]=(e[wh]||0)+c;imsg='✓ هذا العنوان بنفس الـISBN والنوع موجود، تم تحديث بياناته وإضافة العدد إلى '+WH[wh]}
 else{S.items.push({id:nid(),...b,k:b.k||'غلاف عادي',mn:wh=='mn'?c:0,cr:wh=='cr'?c:0});imsg='✓ تمت إضافة العنوان إلى '+WH[wh]}
 pre={};icov='';save();render()}
 function tp(id){const v=docs().find(x=>x.id==id);if(!v)return;v.paid=!v.paid;v.paidDate=v.paid?TD():'';save();render()}
@@ -335,7 +342,7 @@ ${bulkBarI()}<div class=card><h2>متابعة الفواتير</h2><div class=g2
 <div class=card><h2>المزامنة بين الأجهزة والتذكير الأسبوعي (Google)</h2><p class=mu>تُحفظ بياناتك في ملف على Google Drive الخاص بك عبر سكربت Google، فتتزامن بين كل الأجهزة التي تُدخل فيها نفس الرابط والمفتاح، ويرسل السكربت ملخص المستحقات بالإيميل كل أحد 9 صباحًا. يعمل من النسخة المستضافة المثبتة فقط.</p>
 <div class=g2><label>رابط السكربت (Web app URL)<input dir=ltr value="${esc(S.me.url||'')}" onchange="S.me.url=this.value.trim();save();render()"></label><label>المفتاح السري (نفس المكتوب في السكربت)<input dir=ltr value="${esc(S.me.tok||'')}" onchange="S.me.tok=this.value.trim();save();render()"></label></div>
 <button class=b onclick="syncNow()">مزامنة الآن</button> <button class=s onclick="testCloud()">اختبار الاتصال</button> <span class=mu>${esc(cl.msg)}</span>
-<details style="margin-top:8px"><summary class=mu>خطوات الإعداد (مرة واحدة)</summary><ol class=mu><li>أنشئ Google Sheet جديدًا ← Extensions ← Apps Script، والصق محتوى ملف Code وغيّر TOKEN وEMAIL.</li><li>شغّل الدالة setup مرة واحدة ووافق على الصلاحيات.</li><li>Deploy ← New deployment ← Web app: Execute as = Me، Who has access = Anyone، ثم انسخ الرابط (ينتهي بـ /exec).</li><li>الصق الرابط والمفتاح السري هنا واضغط «اختبار الاتصال» ثم «مزامنة الآن».</li><li>على كل جهاز آخر: ثبّت التطبيق وأدخل نفس الرابط والمفتاح، واختر «استخدام بيانات السحابة».</li></ol></details></div>`}
+<details style="margin-top:8px"><summary class=mu>خطوات الإعداد (مرة واحدة)</summary><ol class=mu><li>أنشئ Google Sheet جديدًا ← Extensions ← Apps Script، والصق محتوى ملف Code وغيّر TOKEN وEMAIL.</li><li>شغّل الدالة setup مرة واحدة ووافق على الصلاحيات.</li><li>Deploy ← New deployment ← Web app: Execute as = Me، Who has access = Anyone، ثم انسخ الرابط (ينتهي بـ /exec).</li><li>الصق الرابط والمفتاح السري هنا واضغط «اختبار الاتصال» ثم «مزامنة الآن».</li><li>على كل جهاز آخر: ثبّت التطبيق وأدخل نفس الرابط والمفتاح، واختر «استخدام بيانات السحابة».</li></ol></details></div>${bkCard()}`}
 const strip=()=>{const {me,sy,...r}=S;return {...r,me:{wa:me.wa||'',em:me.em||''}}};
 const rowsOf=()=>docs().map(v=>({ref:v.ref,kind:v.kind||'inv',type:tlab(v),client:v.mn,date:v.date,due:v.due||'',rem:!!v.rem,paid:!!v.paid,paidDate:v.paidDate||'',cur:v.cur||'EGP',net:+net(v).toFixed(2),egp:+sgn(v).toFixed(2)}));
 const cfB=()=>(qf?`<div class=warn><b>⚠️ تعذّر الحفظ في هذا المتصفح</b><div>المساحة ممتلئة. قلّل عدد صور الأغلفة أو الشعارات، أو فعّل المزامنة مع Google ليكون لديك نسخة احتياطية.</div></div>`:'')+(cl.cf?`<div class=warn2><b>⚠️ بيانات هذا الجهاز تختلف عن بيانات السحابة</b><div>اختر النسخة التي تعتمد عليها (الأخرى تُستبدل):</div><button class=s onclick="useCloud()">استخدام بيانات السحابة</button> <button class=s onclick="useLocal()">رفع بيانات هذا الجهاز</button></div>`:'');
@@ -352,7 +359,7 @@ else{cl.msg='✓ البيانات محدّثة';if(S.sy.dirty&&!cl.cf){await pus
 }catch(e){cl.msg='تعذّر الاتصال بالسحابة — تأكد من الرابط والإنترنت'}
 if(manual||ch)render()}
 function syncPill(){const e=$('#syn');if(!e)return;const on=navigator.onLine!==false,m=cl.msg||'';
-e.textContent=!(S.me.url&&S.me.tok)?'☁️ المزامنة غير مفعّلة — اضغط للإعداد':cl.cf?'⚠️ تعارض مع السحابة — اضغط للحل':!on?'📴 بدون إنترنت — ستتم المزامنة عند عودته':(m.startsWith('✗')||m.startsWith('تعذّر'))?'⚠️ تعذّرت المزامنة — اضغط للتفاصيل':(cl.busy||(S.sy&&S.sy.dirty))?'⏳ جارٍ المزامنة…':'☁️ متزامن'+(S.sy&&S.sy.ts?' · '+new Date(S.sy.ts).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'')}
+e.textContent=!(S.me.url&&S.me.tok)?'☁️ المزامنة غير مفعّلة — اضغط للإعداد':cl.cf?'⚠️ تعارض مع السحابة — اضغط للحل':!on?'📴 بدون إنترنت — ستتم المزامنة عند عودته':(m.startsWith('✗')||m.startsWith('تعذّر'))?'⚠️ تعذّرت المزامنة — اضغط للتفاصيل':(cl.busy||(S.sy&&S.sy.dirty))?'⏳ جارٍ المزامنة…':'☁️ متزامن'+(S.sy&&S.sy.ts?' · '+new Date(S.sy.ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')}
 async function testCloud(){if(!S.me.url){cl.msg='✗ أدخل رابط السكربت أولًا';render();return}
 cl.msg='جارٍ اختبار الاتصال…';render();
 try{const t=await(await fetch(cu('token='+encodeURIComponent(S.me.tok||'')+'&_='+Date.now()))).text();let d=null;try{d=JSON.parse(t)}catch(e){}
@@ -369,7 +376,7 @@ catch(e1){await fetch(S.me.url,{method:'POST',mode:'no-cors',headers:H,body});aw
 const g=await(await fetch(cu('token='+encodeURIComponent(S.me.tok)+'&_='+Date.now()))).json();
 d=g.state&&g.state._stamp===stamp?{ok:true,ts:g.ts}:(g.ts&&(!S.sy||g.ts!==S.sy.ts)?{conflict:true,ts:g.ts}:{error:'لم يتأكد الحفظ'})}
 if(d.conflict){cl.cf=d;cl.msg='⚠️ يوجد اختلاف بين هذا الجهاز والسحابة';ch=true}
-else if(d.ok){S.sy={ts:d.ts,dirty:cl.v!==v0};lsSave();cl.msg='✓ تمت المزامنة '+new Date().toLocaleTimeString('ar-EG');if(S.sy.dirty){clearTimeout(window._sy);window._sy=setTimeout(()=>pushCloud(false),1500)}}
+else if(d.ok){S.sy={ts:d.ts,dirty:cl.v!==v0};lsSave();cl.msg='✓ تمت المزامنة '+new Date().toLocaleTimeString('en-GB');if(S.sy.dirty){clearTimeout(window._sy);window._sy=setTimeout(()=>pushCloud(false),1500)}}
 else cl.msg='✗ '+(d.error=='forbidden'?'المفتاح السري غير مطابق':(d.error||'خطأ في السكربت'))
 }catch(e){cl.msg='تعذّرت المزامنة: تأكد من الإنترنت ومن رابط السكربت، وتعمل من النسخة المستضافة (المثبتة) وليس من صفحة المعاينة'}
 cl.busy=false;if(manual||ch)render();syncPill()}
@@ -434,12 +441,12 @@ ${top.length?`<div class=card><h2>أكثر العناوين شراءً</h2>${top
 function stSheet(id){
 const m=S.merchants.find(x=>x.id==id),L=led(m);
 return `<div class=card><button class=b style="margin-top:0" onclick="window.print()">🖨 طباعة / حفظ PDF</button> <button class=s onclick="stp=false;render()">رجوع</button></div>
-<div class="sheet fl">${lh()}<div class=bd><div class=ti>كشف حساب</div>
+<div class="sheet fl">${lh()}<table class=pg><thead><tr><td class=sp1></td></tr></thead><tfoot><tr><td class=sp2></td></tr></tfoot><tbody><tr><td><div class=bd><div class=ti>كشف حساب</div>
 <div class=meta><div><span>التاريخ</span><b>${TD()}</b></div></div>
 <div class=bill>${m.logo?`<img src="${m.logo}" alt="">`:''}<div><span>السادة /</span><b>${esc(m.n)}</b><br>${esc(m.addr)}${m.country?' — '+esc(m.country):''}</div></div>
 <div class=tw>${ledT(L)}</div>
 <div class=tt2><div><span>إجمالي المدين</span><b>${f(L.dr)} ${cs(L.c)}</b></div><div><span>إجمالي الدائن</span><b>${f(L.cr)} ${cs(L.c)}</b></div><div class=nt><span>الرصيد المستحق</span><b>${f(L.b)} ${cs(L.c)}</b></div></div>
-</div>${lf()}</div>`}
+</div></td></tr></tbody></table>${lf()}</div>`}
 function wmode(v){draft.wm=v;if(v=='one'&&draft.lines[0])draft.wh=draft.lines[0].w||draft.wh;draft.lines.forEach(l=>{l.w=v=='multi'?(l.w||draft.wh):draft.wh});render()}
 function tgI(id){selI=selI.includes(id)?selI.filter(x=>x!=id):[...selI,id];delbI=false;bsm='';render()}
 function allI(c){selI=c?[...visI]:[];delbI=false;bsm='';render()}
@@ -492,20 +499,24 @@ tok=t=>nrm(t).replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(Boolean),
 hay=y=>nrm([y.t,y.st,y.s,y.k,y.isbn,y.dep].join(' ')),
 cbLab=y=>(y.s?y.s+' — ':'')+lbl(y),
 curLab=l=>{const it=S.items.find(y=>y.id==l.i);return it?cbLab(it):(l.i?(l.t||'')+' (محذوف)':'')},
-stockNote=(l,w)=>{const it=S.items.find(y=>y.id==l.i);return it?`<div class=mu>${w=='mn'?dote(it.mn||0)+' ':''}${WH[w]}: ${it[w]||0}</div>`:''},
+stockNote=(l,w)=>{const it=S.items.find(y=>y.id==l.i);return it?(w?`<div class=mu>${w=='mn'?dote(it.mn||0)+' ':''}${WH[w]}: ${it[w]||0}</div>`:`<div class=mu>${WH.mn}: ${it.mn||0} · ${WH.cr}: ${it.cr||0}</div>`):''},
 cbHtml=(k,i,cur,ph,w)=>`<input class=cbi value="${esc(cur)}" data-cur="${esc(cur)}" placeholder="${esc(ph||'اكتب اسم العنوان للبحث…')}" autocomplete=off onfocus="cbOpen(this,'${k}',${i},'${w||''}')" oninput="cbInput()" onkeydown="cbKey(event)" onblur="cbBlur(this)">`;
 function cbOpen(el,k,i,w){cb={el,k,i,w,hi:0,fresh:true,list:[]};el.select();cbRender()}
 function cbInput(){if(cb){cb.fresh=false;cb.hi=0;cbRender()}}
 function cbPos(){if(!cb)return;const p=$('#cbp'),r=cb.el.getBoundingClientRect(),w=Math.max(r.width,300);p.style.display='block';p.style.width=w+'px';p.style.left=Math.max(4,Math.min(r.left,innerWidth-w-4))+'px';p.style.top=(r.bottom+2)+'px'}
 function cbRender(){const p=$('#cbp');if(!cb){p.style.display='none';return}
 const qs=cb.fresh?[]:tok(cb.el.value),w=cb.w;
-cb.list=[...(cb.k=='n'?[null]:[]),...S.items.filter(y=>qs.every(q=>hay(y).includes(q))).slice(0,40)];
+cb.list=[...S.items.filter(y=>qs.every(q=>hay(y).includes(q))).slice(0,40),...(cb.k=='n'||cb.k=='i'?[null]:[])];
 if(cb.hi>=cb.list.length)cb.hi=0;
-p.innerHTML=cb.list.map((y,n)=>!y?`<div class="cbo${n==cb.hi?' on':''}" onmousedown="event.preventDefault();cbPick('')"><span class=mu>— بند حر (بدون عنوان من المخزن) —</span></div>`:`<div class="cbo${n==cb.hi?' on':''}" onmousedown="event.preventDefault();cbPick(${y.id})">${w=='mn'?dot(y.mn||0):''}<b>${esc(lbl(y))}</b>${y.s?` <span class=mu>${esc(y.s)}</span>`:''}<div class=mu>${w?WH[w]+': '+(y[w]||0):WH.mn+': '+(y.mn||0)+' · '+WH.cr+': '+(y.cr||0)}${y.isbn?' · '+esc(y.isbn):''}</div></div>`).join('')||'<div class=mu style="padding:8px">لا توجد نتائج</div>';
+p.innerHTML=cb.list.map((y,n)=>!y?`<div class="cbo${n==cb.hi?' on':''}" onmousedown="event.preventDefault();cbPick('')"><span class=mu>— بند يدوي${!cb.fresh&&cb.el.value.trim()?' «'+esc(cb.el.value.trim())+'»':''} (غير موجود في المخزن) —</span></div>`:`<div class="cbo${n==cb.hi?' on':''}" onmousedown="event.preventDefault();cbPick(${y.id})">${w=='mn'?dot(y.mn||0):''}<b>${esc(lbl(y))}</b>${y.s?` <span class=mu>${esc(y.s)}</span>`:''}<div class=mu>${w?WH[w]+': '+(y[w]||0):WH.mn+': '+(y.mn||0)+' · '+WH.cr+': '+(y.cr||0)}${y.isbn?' · '+esc(y.isbn):''}</div></div>`).join('')||'<div class=mu style="padding:8px">لا توجد نتائج</div>';
 cbPos();const on=p.children[cb.hi];if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
 function cbKey(e){if(!cb)return;if(e.key=='ArrowDown'){cb.hi=Math.min(cb.hi+1,cb.list.length-1);cbRender();e.preventDefault()}else if(e.key=='ArrowUp'){cb.hi=Math.max(cb.hi-1,0);cbRender();e.preventDefault()}else if(e.key=='Enter'){e.preventDefault();const y=cb.list[cb.hi];if(y!==undefined)cbPick(y?y.id:'')}else if(e.key=='Escape'){cbBlur(cb.el)}}
 function cbBlur(el){el.value=el.dataset.cur||'';cb=null;$('#cbp').style.display='none'}
-function cbPick(id){const c=cb;cb=null;$('#cbp').style.display='none';if(!c)return;if(c.k=='n')pln(c.i,String(id));else if(c.k=='r'){const l=rq.lines[c.i];l.i=id;l.sc=1;l.amb=false;render()}else if(c.k=='t'){td.lines[c.i].i=id;render()}else pl(c.i,String(id))}
+function cbPick(id){const c=cb;cb=null;$('#cbp').style.display='none';if(!c)return;const ty=c.fresh?'':c.el.value.trim();
+if(c.k=='n'){pln(c.i,String(id));if(id===''&&ty){nd.lines[c.i].d=ty;render()}}
+else if(c.k=='r'){const l=rq.lines[c.i];l.i=id;l.sc=1;l.amb=false;render()}
+else if(c.k=='t'){td.lines[c.i].i=id;render()}
+else{pl(c.i,String(id));if(id===''&&ty){draft.lines[c.i].t=ty;render()}}}
 addEventListener('scroll',e=>{if(cb&&!(e.target&&e.target.id=='cbp'))cbPos()},true);addEventListener('resize',()=>cbPos());
 const SW=new Set(['من','في','على','عن','الي','او','عايز','عاوز','عاوزه','محتاج','محتاجه','اريد','نريد','مطلوب','طلب','طلبيه','نسخه','نسخ','كتاب','كتب','عدد','كميه','الكميه','لو','سمحت','فضلك','يا','the','a','of','book','copies','copy','pcs']),
 SK={'ت':'ب','ث':'ب','ن':'ب','ي':'ب','خ':'ج','ح':'ج','ذ':'د','ز':'ر','ش':'س','ض':'ص','ظ':'ط','غ':'ع','ق':'ف'},
@@ -515,8 +526,8 @@ lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Arra
 sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1),
 tm=(a,b)=>{a=sp(a);b=sp(b);if(a==b)return 1;if(a.length>=3&&b.length>=3&&(a.startsWith(b)||b.startsWith(a)))return .9;const s=Math.max(sim(a,b),.93*sim(skel(a),skel(b)));return s>=.72?s:0};
 function matchItem(txt,isbn){
-const dgs=(AR(cln(txt))+' '+(isbn||'')).match(/\d[\d\-\s]{8,}\d/g)||[],keys=[...dgs.map(nk),nk(isbn)].filter(k=>k.length>=10);
-for(const k of keys){const e=S.items.find(y=>nk(y.isbn)==k);if(e)return{i:e.id,sc:1,c:[],amb:false}}
+const rs=(AR(cln(txt))+' '+(isbn||'')).match(/\d[\d\-\s]*[\dXx]?/g)||[],ds=rs.map(nk).filter(d=>d.length>=10),keys=[...new Set(S.items.map(y=>nk(y.isbn)).filter(k=>k.length>=10&&ds.some(d=>d.includes(k))))];
+for(const k of keys){const es=S.items.filter(y=>nk(y.isbn)==k);if(es.length==1)return{i:es[0].id,sc:1,c:[],amb:false};if(es.length>1){const qs=tok(txt),pk=es.find(y=>{const kt=tok(y.k).filter(t=>t!='غلاف');return kt.length&&kt.every(t=>qs.some(q=>tm(q,t)>0))})||es[0];return{i:pk.id,sc:.95,c:es.map(y=>({i:y.id,sc:.95})),amb:true}}}
 const Q=tok(txt).filter(t=>!SW.has(t));if(!Q.length)return{i:'',sc:0,c:[],amb:false};
 const N=S.items.length||1,df={};S.items.forEach(y=>new Set(tok(y.t+' '+(y.st||'')).map(sp)).forEach(t=>df[t]=(df[t]||0)+1));
 const idf=t=>df[sp(t)]?Math.log(1+N/df[sp(t)]):Math.log(1+N)*.6,qs=nrm(txt).replace(/\s+/g,' ').trim();
@@ -569,12 +580,13 @@ if(typeof XLSX=='undefined'){rq.msg='قراءة Excel تحتاج اتصالًا 
 r.onload=()=>{try{const wb=XLSX.read(r.result,{type:'array'});rqSet(parseSheet(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,blankrows:false})))}catch(e){rq.msg='تعذّرت قراءة الملف';render()}};r.readAsArrayBuffer(fl)}
 function rqText(){const t=$('#rqt').value;rq.txt=t;rqSet(parseMsg(t))}
 function rqGo(){
-const L=rq.lines.filter(l=>l.i&&l.q>0);if(!L.length){rq.msg='لا توجد بنود مطابقة بعد — اختر العنوان لكل بند';render();return}
+const L=rq.lines.filter(l=>l.i&&l.q>0);if(!L.length&&!(rq.for!='trf'&&rq.free!==false&&rq.lines.some(l=>l.q>0))){rq.msg='لا توجد بنود مطابقة بعد — اختر العنوان لكل بند';render();return}
 const sk=rq.lines.filter(l=>!l.i||!(l.q>0)),m=rq.m,mp={};L.forEach(l=>mp[l.i]=(mp[l.i]||0)+l.q);
 if(rq.for=='trf'){td=newTd();td.lines=Object.keys(mp).map(k=>({i:S.items.find(x=>x.id==k).id,q:mp[k]}));td.imp=`تم استيراد ${td.lines.length} عنوان — راجع الكميات ثم احفظ التحويل.`+(sk.length?` تجاهلتُ ${sk.length} بند غير مطابق: ${sk.map(l=>l.raw).slice(0,5).join('، ')}`:'');rq=null;tab='trf';tv=null;tmsg2='';render();scrollTo(0,0);return}
 draft=newDraft();if(m)pm(String(m));
 draft.lines=Object.keys(mp).map(k=>{const it=S.items.find(x=>x.id==k);return{i:it.id,t:it.t,st:it.st||'',k:it.k,s:it.s,q:mp[k],w:draft.wh,p:bp(it,cm(),draft.conv)}});
-draft.imp=`تم استيراد ${draft.lines.length} عنوان من طلبية العميل — راجع الكميات والأسعار ثم أصدر الفاتورة.`+(sk.length?` تجاهلتُ ${sk.length} بند غير مطابق: ${sk.map(l=>l.raw).slice(0,5).join('، ')}`:'');
+const fr=rq.free!==false?sk.filter(l=>l.q>0&&String(l.raw||'').trim()):[];fr.forEach(l=>draft.lines.push({i:'',free:true,t:String(l.raw).trim(),q:l.q,p:0}));
+draft.imp=`تم استيراد ${Object.keys(mp).length} عنوان من المخزن`+(fr.length?` و${fr.length} بند يدوي غير موجود في المخزن (أدخل أسعارها بنفسك)`:'')+' — راجع الكميات والأسعار ثم أصدر الفاتورة.'+(sk.length-fr.length>0?` تجاهلتُ ${sk.length-fr.length} بند.`:'');
 rq=null;tab='inv';show=null;msg='';render();scrollTo(0,0)}
 function vReq(){const r=rq,n=r.lines.length,ok=r.lines.filter(l=>l.i).length;
 return `<div class=card style="border-color:var(--ac)"><h2>${r.for=='trf'?'استيراد قائمة تحويل من رسالة أو ملف':'استيراد طلبية عميل'}</h2>
@@ -584,20 +596,20 @@ return `<div class=card style="border-color:var(--ac)"><h2>${r.for=='trf'?'اس�
 <label style="margin-top:8px">أو الصق الطلبية هنا<textarea id=rqt rows=4 placeholder="حكايات الصباح 50&#10;قصص قبل النوم - 30">${esc(r.txt||'')}</textarea></label>
 <button class=s onclick="rqText()">قراءة النص</button><div id=rqp class=mu></div>${r.msg?`<p class=err>${esc(r.msg)}</p>`:''}${r.info?`<p class=mu>${esc(r.info)}</p>`:''}${r.img&&n?`<div class=mu>الصورة الأصلية (للمراجعة — تأكد من الأرقام):</div><img src="${r.img}" style="max-width:100%;max-height:220px;border:1px solid var(--bd);border-radius:6px" alt="">`:''}
 ${n?`<div class=tw><table><tr><th>نص العميل<th>الكمية<th>العنوان في المخزن<th></tr>${r.lines.map((l,i)=>{const it=S.items.find(x=>x.id==l.i);return `<tr><td>${esc(l.raw)}<td><input type=number min=1 style="width:70px" value="${l.q}" oninput="rq.lines[${i}].q=+this.value"><td>${cbHtml('r',i,it?cbLab(it):'','اكتب للبحث…')}${it?(l.sc<1?`<div class=mu>تطابق تقريبي ${Math.round(l.sc*100)}% — تأكد منه</div>`:''):'<div class=err>غير مطابق — اختر العنوان يدويًا</div>'}${l.amb?'<div class=mu>⚠️ عدة عناوين متقاربة — تأكد من الاختيار</div>':''}${(l.c||[]).filter(x=>x.i!=l.i&&S.items.some(y=>y.id==x.i)).map(x=>`<button class=s onclick="rqPick(${i},${x.i})">${esc(lbl(S.items.find(y=>y.id==x.i)))} (${Math.round(x.sc*100)}%)</button>`).join(' ')}<td><button class=s onclick="rq.lines.splice(${i},1);render()">✕</button></tr>`}).join('')}</table></div>
-<p class=mu>${ok} من ${n} بند مطابق</p><button class=b onclick="rqGo()">${r.for=='trf'?'متابعة التحويل':'متابعة الفاتورة'}</button> `:''}<button class=s onclick="rq=null;render()">إلغاء</button></div>`}
+<p class=mu>${ok} من ${n} بند مطابق</p>${r.for=='trf'?'':`<label style="display:flex;gap:6px;align-items:center"><input type=checkbox style="width:auto" ${r.free!==false?'checked':''} onchange="rq.free=this.checked">أضف البنود غير المطابقة كبنود يدوية (بدون خصم من المخزن)</label>`}<button class=b onclick="rqGo()">${r.for=='trf'?'متابعة التحويل':'متابعة الفاتورة'}</button> `:''}<button class=s onclick="rq=null;render()">إلغاء</button></div>`}
 const VER='2026.11.27';
 $('#ver').textContent='إصدار التطبيق '+VER;
-function wsrc(k){if(k=='multi')wmode('multi');else{draft.wm='one';draft.wh=k;draft.lines.forEach(l=>l.w=k);render()}}
+function wsrc(k){if(k=='multi')wmode('multi');else if(k=='other'||k=='none'){draft.wm=k;render()}else{draft.wm='one';draft.wh=k;draft.lines.forEach(l=>l.w=k);render()}}
 function jrSheet(){
 const w=jr.wh,L=S.items.filter(x=>(!jr.ser||x.s==jr.ser)&&(!jr.hz||(x[w]||0)>0)).sort((a,b)=>(a.s||'\uffff').localeCompare(b.s||'\uffff','ar')||a.t.localeCompare(b.t,'ar')),tt=L.reduce((a,x)=>a+(x[w]||0),0);
 let last='\u0000',h='';
 L.forEach(x=>{if(jr.grp&&(x.s||'')!==last){last=x.s||'';h+=`<div class=jh>${esc(last||'بدون سلسلة')}</div>`}
 h+=`<div class=ji>${x.cv?`<img class=jc src="${x.cv}" alt="">`:`<div class=jc>📕</div>`}<div class=jt><b>${esc(x.t)}</b>${x.st?`<div>${esc(x.st)}</div>`:''}<div class=mu>${esc(x.k||'')}${x.isbn?' · '+esc(x.isbn):''}</div></div><div class=jb>${jr.sys?f(x[w]||0):''}</div></div>`});
 return `<div class=card><button class=b style="margin-top:0" onclick="window.print()">🖨 طباعة / حفظ PDF</button> <button class=s onclick="jv=false;render()">رجوع</button></div>
-<div class="sheet fl">${lh()}<div class=bd><div class=ti>جرد ${WH[w]}</div>
+<div class="sheet fl">${lh()}<table class=pg><thead><tr><td class=sp1></td></tr></thead><tfoot><tr><td class=sp2></td></tr></tfoot><tbody><tr><td><div class=bd><div class=ti>جرد ${WH[w]}</div>
 <div class=meta><div><span>التاريخ</span><b>${TD()}</b></div><div><span>عدد العناوين</span><b>${f(L.length)}</b></div>${jr.sys?`<div><span>إجمالي النسخ بالنظام</span><b>${f(tt)}</b></div>`:''}${jr.ser?`<div><span>السلسلة</span><b>${esc(jr.ser)}</b></div>`:''}</div>
 <div class=jg style="--c:${jr.cols}">${h||'<div class=mu>لا توجد عناوين</div>'}</div>
-<div class=sg><div>القائم بالجرد<br><br>التوقيع: ..................</div><div>أمين المخزن<br><br>التوقيع: ..................</div></div></div>${lf()}</div>`}
+<div class=sg><div>القائم بالجرد<br><br>التوقيع: ..................</div><div>أمين المخزن<br><br>التوقيع: ..................</div></div></div></td></tr></tbody></table>${lf()}</div>`}
 function tcap(t,sg){t.lines.forEach(l=>{const it=S.items.find(x=>x.id==l.i);if(it){it[t.from]=(it[t.from]||0)-sg*l.q;it[t.to]=(it[t.to]||0)+sg*l.q}})}
 function tcanRev(t){const need={};t.lines.forEach(l=>need[l.i]=(need[l.i]||0)+l.q);return Object.keys(need).every(k=>{const it=S.items.find(x=>x.id==k);return !it||(it[t.to]||0)>=need[k]})}
 function tshort(L,from,old){const need={};L.forEach(l=>need[l.i]=(need[l.i]||0)+l.q);return Object.keys(need).map(k=>{const it=S.items.find(x=>x.id==k);let av=it?(it[from]||0):0;if(old)old.lines.forEach(l=>{if(l.i==k){if(old.from==from)av+=l.q;if(old.to==from)av-=l.q}});return it&&av<need[k]?`${lbl(it)} (المتاح في ${WH[from]}: ${Math.max(0,av)})`:null}).filter(Boolean)}
@@ -620,12 +632,12 @@ if(deltT==id){if(!tcanRev(v)){tmsg2='لا يمكن حذف التحويل: جزء
 function tSheet(id){const v=S.transfers.find(x=>x.id==id);if(!v){tv=null;return vTrf()}
 const n=v.lines.reduce((a,l)=>a+l.q,0);
 return `<div class=card><button class=b style="margin-top:0" onclick="window.print()">🖨 طباعة / حفظ PDF</button> <button class=s onclick="eT(${v.id})">تعديل</button> <button class=s onclick="tv=null;render()">رجوع</button></div>
-<div class="sheet fl">${lh()}<div class=bd><div class=ti>إذن تحويل مخزني</div>
+<div class="sheet fl">${lh()}<table class=pg><thead><tr><td class=sp1></td></tr></thead><tfoot><tr><td class=sp2></td></tr></tfoot><tbody><tr><td><div class=bd><div class=ti>إذن تحويل مخزني</div>
 <div class=meta><div><span>الرقم المرجعي</span><b dir=ltr>${v.ref}</b></div><div><span>التاريخ</span><b>${v.date}</b></div><div><span>من</span><b>${WH[v.from]}</b></div><div><span>إلى</span><b>${WH[v.to]}</b></div></div>
 <div class=tw><table class=it><tr><th>م<th>العنوان<th>الكمية</tr>${v.lines.map((l,i)=>`<tr><td>${i+1}<td>${esc(l.t)}${l.st?': '+esc(l.st):''}${l.k?' — '+esc(l.k):''}${l.s?`<div class=sm>${esc(l.s)}</div>`:''}<td>${l.q}</tr>`).join('')}</table></div>
 <div class=tt2><div class=nt><span>إجمالي النسخ</span><b>${f(n)}</b></div></div>
 ${v.notes?`<p class=note><b>ملاحظات:</b> ${esc(v.notes)}</p>`:''}
-<div class=sg><div>أمين ${WH[v.from]}<br><br>التوقيع: ..................</div><div>أمين ${WH[v.to]}<br><br>التوقيع: ..................</div></div></div>${lf()}</div>`}
+<div class=sg><div>أمين ${WH[v.from]}<br><br>التوقيع: ..................</div><div>أمين ${WH[v.to]}<br><br>التوقيع: ..................</div></div></div></td></tr></tbody></table>${lf()}</div>`}
 function vTrf(){
 const sr=[...new Set(S.items.map(i=>i.s).filter(Boolean))],n=td.lines.filter(l=>l.i).reduce((a,l)=>a+(l.q||0),0),opt=v=>Object.entries(WH).map(([k,w])=>`<option value=${k}${v==k?' selected':''}>${w}</option>`).join('');
 return (rq?vReq():`<div class=card style="padding:8px 14px"><button class=s style="margin:0" onclick="rq={for:'trf',m:'',lines:[],msg:'',txt:''};render()">📥 استيراد قائمة تحويل (رسالة / Excel / صورة)</button></div>`)+
@@ -640,6 +652,26 @@ ${sr.length?`<div class=g2 style="margin-top:10px"><label>أو أضف سلسلة
 <div class=tots>إجمالي النسخ: <b id=tt2>${f(n)}</b></div>
 <button class=b onclick="saveT()">${td.editId?'حفظ التعديلات':'حفظ التحويل'}</button>${td.editId?` <button class=s onclick="td=newTd();render()">إلغاء التعديل</button>`:''}</div>
 <div class=card><h2>التحويلات</h2><div class=tw><table><tr><th>الرقم<th>التاريخ<th>من ← إلى<th>العناوين<th>النسخ<th></tr>${S.transfers.map(v=>`<tr><td>${v.ref}<td>${v.date}<td>${WH[v.from]} ← ${WH[v.to]}<td>${v.lines.length}<td>${f(v.lines.reduce((a,l)=>a+l.q,0))}<td style="white-space:nowrap"><button class=s onclick="tv=${v.id};render()">عرض</button> <button class=s onclick="eT(${v.id})">تعديل</button> <button class=s onclick="dT(${v.id})">${deltT==v.id?'تأكيد الحذف؟ (يعيد الأعداد)':'حذف'}</button></tr>`).join('')||'<tr><td colspan=6 class=mu>لا توجد تحويلات بعد'}</table></div></div>`}
+function inFrame(){try{return window.top!==window.self}catch(e){return true}}
+function bkDown(){
+const {me,sy,...r}=S,out={app:'raheeq-invoices',ver:VER,exported:new Date().toISOString(),data:{...r,me:{wa:me.wa||'',em:me.em||''}}},
+b=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a'),nm='raheeq-backup-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';
+a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+S.me.bk=new Date().toISOString();lsSave();
+bkm=inFrame()?'⚠️ التنزيل لا يعمل من صفحة المعاينة. افتح التطبيق المثبّت أو المستضاف ثم أعد المحاولة.':'✓ بدأ تنزيل الملف '+nm+' — تحقق من مجلد التنزيلات واحفظه في مكان آمن (USB أو Google Drive).';render()}
+function bkFile(i){const fl=i.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(String(r.result)),d=o&&o.data;
+if(!o||o.app!='raheeq-invoices'||!d||!Array.isArray(d.items)||!Array.isArray(d.invoices)||!Array.isArray(d.merchants))throw new Error('x');
+bk={obj:o,s:{inv:d.invoices.length,it:d.items.length,cl:d.merchants.length,nt:(d.notes||[]).length,tr:(d.transfers||[]).length,ex:o.exported||'',ver:o.ver||''}};bkm=''}
+catch(e){bk=null;bkm='✗ هذا الملف ليس نسخة احتياطية صالحة من التطبيق'}render()};r.readAsText(fl)}
+function bkApply(){const d=bk.obj.data,cur=S;d.me={...(d.me||{}),url:cur.me.url,tok:cur.me.tok,bk:cur.me.bk};if(cur.sy)d.sy={ts:cur.sy.ts,dirty:true};
+try{localStorage.setItem(K,JSON.stringify(d))}catch(e){bkm='✗ تعذّرت الاستعادة: مساحة التخزين في المتصفح ممتلئة';bk=null;render();return}
+bk=null;location.reload()}
+const bkCard=()=>`<div class=card><h2>نسخة احتياطية</h2><p class=mu>نزّل ملفًا بكل بياناتك (الفواتير والعملاء والمخزن والتحويلات والإشعارات وأغلفة الكتب) واحتفظ به في مكان آمن. يمكن استعادته على أي جهاز أو دومين جديد. لا يتضمن رابط السكربت ولا المفتاح السري. يعمل التنزيل من النسخة المثبّتة أو المستضافة.</p>
+<button class=b onclick="bkDown()">⬇️ تنزيل نسخة احتياطية</button> <span class=mu>آخر نسخة من هذا الجهاز: ${S.me.bk?new Date(S.me.bk).toLocaleString('en-GB'):'لم تُنزَّل بعد'}</span>
+${bkm?`<p class="${bkm[0]=='✓'?'ok':'err'}">${esc(bkm)}</p>`:''}
+<label style="margin-top:10px">استعادة من ملف نسخة احتياطية<input type=file accept=".json,application/json" onchange="bkFile(this)"></label>
+${bk?`<div class=warn2 style="margin-top:8px"><b>ملف جاهز للاستعادة</b><div>${bk.s.inv} فاتورة · ${bk.s.it} عنوان · ${bk.s.cl} عميل · ${bk.s.nt} إشعار · ${bk.s.tr} تحويل${bk.s.ex?' — بتاريخ '+new Date(bk.s.ex).toLocaleString('en-GB'):''}</div><div>⚠️ الاستعادة <b>تستبدل كل بيانات هذا الجهاز</b>. نزّل نسخة من بياناتك الحالية أولًا إن لم تكن متأكدًا.</div><button class=b onclick="bkApply()">استعادة الآن</button> <button class=s onclick="bk=null;render()">إلغاء</button></div>`:''}</div>`;
+function fqIn(v){fq=v;const t=tok(v),rows=[...document.querySelectorAll('#app tr[data-id]')];let n=0;rows.forEach(r=>{const ok=t.every(q=>r.dataset.h.includes(q));r.style.display=ok?'':'none';if(ok)n++});visB=rows.filter(r=>r.style.display!='none').map(r=>S.items.find(x=>x.id==r.dataset.id)).filter(Boolean).map(x=>x.id);const c=$('#fqc');if(c)c.textContent=v?n+' من '+rows.length:''}
 function vCur(){
 return `<div class=card><h2>أسعار الصرف (لكل 1 دولار)</h2><p class=mu>تُستخدم عند تفعيل «تحويل الأسعار» لعميل دولي. الأسعار الحالية تقريبية، حدّثها يدويًا قبل الإصدار.</p>
 <label>آخر تحديث<input type=date value="${S.rd}" onchange="S.rd=this.value;save()"></label>
