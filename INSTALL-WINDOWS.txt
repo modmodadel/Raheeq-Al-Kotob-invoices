@@ -47,3 +47,6 @@ OWN DOMAIN / OWN WEB HOSTING (instead of GitHub)
 BACKUP FILE
  - In the app: Follow-up tab > "نسخة احتياطية" > "تنزيل نسخة احتياطية". Keep the downloaded .json file somewhere safe (USB / Google Drive).
  - To restore on any device or a new domain: install the app, open the same card, choose the .json file under "استعادة من ملف نسخة احتياطية", then press "استعادة الآن". Restoring replaces the data on that device. The backup does not contain your Google script link or secret key (enter them again if needed).
+
+GOOGLE SCRIPT UPDATE (needed for uploading book documents to Drive)
+ - Replace the code in Apps Script with the new Code.gs, keep your TOKEN, then Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy. The web-app link stays the same. Approve the Drive permission when asked.
